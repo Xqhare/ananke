@@ -3,6 +3,7 @@ use std::fmt;
 use anansi::AnansiError;
 use areia::error::AreiaError;
 use brigid::error::BrigidError;
+use nemesis::NemesisError;
 use talos::TalosError;
 
 pub type AnankeResult<T> = Result<T, AnankeError>;
@@ -14,12 +15,20 @@ pub enum AnankeError {
     Anansi(AnansiError),
     Areia(AreiaError),
     Talos(TalosError),
+    Nemesis(NemesisError),
     Io(std::io::Error),
+}
+
+impl From<NemesisError> for AnankeError {
+    fn from(err: NemesisError) -> Self {
+        AnankeError::Nemesis(err)
+    }
 }
 
 impl fmt::Display for AnankeError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            AnankeError::Nemesis(err) => write!(f, "{}", err),
             AnankeError::Talos(err) => write!(f, "{}", err),
             AnankeError::Io(err) => write!(f, "{}", err),
             AnankeError::Anansi(err) => write!(f, "{}", err),
@@ -37,6 +46,7 @@ impl std::error::Error for AnankeError {
             | AnankeError::Anansi(_)
             | AnankeError::Startup(_)
             | AnankeError::Areia(_)
+            | AnankeError::Nemesis(_)
             | AnankeError::Brigid(_) => None,
             AnankeError::Io(err) => Some(err),
         }

@@ -10,9 +10,10 @@ license = "MIT"
 anansi = { git = "https://github.com/Xqhare/anansi" }
 nabu = { git = "https://github.com/Xqhare/nabu" }
 horae = { git = "https://github.com/Xqhare/horae" }
-talos = { git = "https://github.com/Xqhare/talos", rev = "0784f2a98859ce6e5043a19ec12ed4284caa4c7c" }
+talos = { git = "https://github.com/Xqhare/talos", rev = "3025beb5fa4736c59f6a8279cc64aea949f834c0" }
 areia = { git = "https://github.com/Xqhare/areia" }
 brigid = { git = "https://github.com/Xqhare/brigid" }
+nemesis = { git = "https://github.com/Xqhare/nemesis" }
 
 [profile.release]
 codegen-units = 1

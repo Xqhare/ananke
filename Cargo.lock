@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "aequa"
-version = "1.1.0"
-source = "git+https://github.com/xqhare/aequa#af3e1e5f5e69035ff8d6e1e2fee2dac4d5d51b2a"
+version = "1.2.2"
+source = "git+https://github.com/xqhare/aequa#faf6cbb149bb628b3539b8bb8b81c439bc397e20"
 
 [[package]]
 name = "ananke"
@@ -16,42 +16,51 @@ dependencies = [
  "brigid",
  "horae",
  "nabu",
+ "nemesis",
  "talos",
 ]
 
 [[package]]
 name = "anansi"
 version = "1.1.1"
-source = "git+https://github.com/Xqhare/anansi#cfea41551427a61aed128f916f0191181b52866d"
+source = "git+https://github.com/Xqhare/anansi#5b7a9c28a7e6fd3c4f65aa64c0c5f6ab9347020a"
 
 [[package]]
 name = "areia"
-version = "1.1.0"
-source = "git+https://github.com/Xqhare/areia#041cc3e6d11b8a5a116a3c1a029df7bf32a52c4b"
+version = "1.2.0"
+source = "git+https://github.com/Xqhare/areia#09ad37474e8b3bd2b4b1b0585006213851674a67"
+dependencies = [
+ "nemesis",
+]
 
 [[package]]
 name = "athena"
-version = "1.4.0"
-source = "git+https://github.com/Xqhare/athena#130168cd3dc2c0b99b8fd3a25d7f9fa05b0d7faf"
+version = "2.1.0"
+source = "git+https://github.com/Xqhare/athena#a05efd59d62ea4e88ebba72563182c4832aa823c"
 dependencies = [
  "aequa",
  "libc",
+ "nemesis",
 ]
 
 [[package]]
 name = "brigid"
-version = "1.1.0"
-source = "git+https://github.com/Xqhare/brigid#595ce4803c45788f8c69d0864d1ff401ad577e4c"
+version = "1.3.0"
+source = "git+https://github.com/Xqhare/brigid#cf0d6c243c29de03dfe5de254c694c333f2e74ba"
 dependencies = [
  "athena",
  "mawu",
  "nabu",
+ "nemesis",
 ]
 
 [[package]]
 name = "horae"
-version = "1.2.0"
-source = "git+https://github.com/Xqhare/horae#40a4e9067b536b19fafe5e128cc39777855ff0cd"
+version = "1.4.0"
+source = "git+https://github.com/Xqhare/horae#ed06a2630367b907542fcff90a8fd493521992b2"
+dependencies = [
+ "aequa",
+]
 
 [[package]]
 name = "libc"
@@ -61,24 +70,42 @@ checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
 
 [[package]]
 name = "mawu"
-version = "1.1.0"
-source = "git+https://github.com/xqhare/mawu.git#e8b58ed4f0c8976f82d63bf4484992a5f8706900"
+version = "2.0.0"
+source = "git+https://github.com/xqhare/mawu.git#6587a727bb997b023a34a4590c6b50166c253354"
 dependencies = [
  "athena",
+ "horae",
+ "nemesis",
+ "thoth",
 ]
 
 [[package]]
 name = "nabu"
-version = "3.0.0"
-source = "git+https://github.com/Xqhare/nabu#5192a42758825eee190cd2eae5a2fc119ad55921"
+version = "4.1.0"
+source = "git+https://github.com/Xqhare/nabu#98996ff81dce11246fcd609b48ed006217c2103e"
 dependencies = [
  "athena",
+ "nemesis",
 ]
+
+[[package]]
+name = "nemesis"
+version = "1.0.0"
+source = "git+https://github.com/Xqhare/nemesis#6e68e2530ce3916b70ad02e735c1bca0d7afe047"
 
 [[package]]
 name = "talos"
 version = "1.4.0"
-source = "git+https://github.com/Xqhare/talos#df6da0edc5aa8871c1543200a157fa0fce0fe061"
+source = "git+https://github.com/Xqhare/talos?rev=3025beb5fa4736c59f6a8279cc64aea949f834c0#3025beb5fa4736c59f6a8279cc64aea949f834c0"
 dependencies = [
+ "athena",
  "libc",
+]
+
+[[package]]
+name = "thoth"
+version = "1.0.0"
+source = "git+https://github.com/Xqhare/thoth#ac5e49f29a1f3497767684062ad8ab00c7dbd62b"
+dependencies = [
+ "nemesis",
 ]
