@@ -10,7 +10,7 @@ license = "MIT"
 anansi = { git = "https://github.com/Xqhare/anansi" }
 nabu = { git = "https://github.com/Xqhare/nabu" }
 horae = { git = "https://github.com/Xqhare/horae" }
-talos = { git = "https://github.com/Xqhare/talos" }
+talos = { git = "https://github.com/Xqhare/talos", rev = "0784f2a98859ce6e5043a19ec12ed4284caa4c7c" }
 areia = { git = "https://github.com/Xqhare/areia" }
 brigid = { git = "https://github.com/Xqhare/brigid" }
 
