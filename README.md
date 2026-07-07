@@ -38,8 +38,7 @@ To install, you will probably need to compile from source:
 
 ### Alternative
 
-I provide the binary compiled on my system (debian 13) in the [releases](https://github.com/Xqhare/ananke/releases). \
-If you are lucky it works!
+I used to provide a binary inside the releases page, but as my local gitea server does not play nice, I no longer do.
 
 ### Windows
 
