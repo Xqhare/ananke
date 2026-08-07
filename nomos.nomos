@@ -1,0 +1,3 @@
+- [ ] (7) Consider a new rework :: Move from `todo.txt` to nomos syntax
+	* Would in essence make Ananke a nomos editor
+	* Would make Anansi somewhat obsolete? Maybe it will use nomos and massage its output to make it work with the same API -> Minimal work on ananke itself
