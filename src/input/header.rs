@@ -30,7 +30,7 @@ pub fn handle_header_newfile_input(
 
         // Just to be sure, flush one last time & save
         state.text.set_content(&content, codex);
-        let _ = env.list.save().unwrap();
+        let () = env.list.save().unwrap();
 
         // Update the list
         env.list = List::new(&content);
@@ -174,7 +174,12 @@ fn handle_mouse_forget_button(name: &str, env: &mut Environment, obj: &mut Objec
     // Close the forget menu
     env.ui_state.header.file_menu_sub_forget_button.clicked = false;
 
-    let index = name.split("_").last().unwrap().parse::<usize>().unwrap();
+    let index = name
+        .split('_')
+        .next_back()
+        .unwrap()
+        .parse::<usize>()
+        .unwrap();
     let paths_ary = obj.get_mut("paths").unwrap();
     let path = paths_ary.as_array().unwrap().get(index).unwrap();
     let path = path.as_string().unwrap();
@@ -197,7 +202,7 @@ fn handle_mouse_forget_button(name: &str, env: &mut Environment, obj: &mut Objec
         // Remove the path
         let paths_ary = paths_ary.as_array_mut().unwrap();
         paths_ary.remove(index);
-        debug_assert!(paths_ary.len() > 0);
+        debug_assert!(!paths_ary.is_empty());
 
         // Update the environment & config
         env.list = List::load(paths_ary.get(0).unwrap().as_string().unwrap()).unwrap();
@@ -217,10 +222,15 @@ fn handle_mouse_load_button(name: &str, env: &mut Environment, obj: &mut Object,
     env.ui_state.header.file_menu_sub_load_button.clicked = false;
 
     // Save the current list
-    let _ = env.list.save().unwrap();
+    let () = env.list.save().unwrap();
 
     // Construct the path
-    let index = name.split("_").last().unwrap().parse::<usize>().unwrap();
+    let index = name
+        .split('_')
+        .next_back()
+        .unwrap()
+        .parse::<usize>()
+        .unwrap();
     let path = obj.get("paths").unwrap();
     let path = path.as_array().unwrap().get(index).unwrap();
     let path = path.as_string().unwrap();

@@ -14,7 +14,14 @@ use talos::{
     },
 };
 
-use crate::{keys::{LIST_RECT, LIST_ROW_COMPLETION_BASE, LIST_ROW_DELETE_BUTTON_BASE, LIST_ROW_DONE_BUTTON_BASE, LIST_ROW_INCEPTION_BASE, LIST_ROW_PRIO_BASE, LIST_ROW_TEXT_BASE}, startup::Environment, state::list::TaskState};
+use crate::{
+    keys::{
+        LIST_RECT, LIST_ROW_COMPLETION_BASE, LIST_ROW_DELETE_BUTTON_BASE,
+        LIST_ROW_DONE_BUTTON_BASE, LIST_ROW_INCEPTION_BASE, LIST_ROW_PRIO_BASE, LIST_ROW_TEXT_BASE,
+    },
+    startup::Environment,
+    state::list::TaskState,
+};
 
 pub fn render_list(
     canvas: &mut Canvas,
@@ -81,8 +88,7 @@ pub fn render_list(
         render_tasks.iter().map(|_| Vec::new()).collect();
     let mut special_tags_block_storage: Vec<Vec<Block>> =
         render_tasks.iter().map(|_| Vec::new()).collect();
-    let mut tags: Vec<Vec<BlockBox>> =
-        render_tasks.iter().map(|_| Vec::new()).collect();
+    let mut tags: Vec<Vec<BlockBox>> = render_tasks.iter().map(|_| Vec::new()).collect();
     let mut rows: Vec<Vec<Sequence>> = Vec::new();
     let mut col2: Vec<Vec<Sequence>> = render_tasks.iter().map(|_| Vec::new()).collect();
 
@@ -189,7 +195,9 @@ pub fn render_list(
 
             let done_button_text = if task.is_done() { "Done" } else { "To Do" };
             buttons_vec.push(
-                Button::new(done_button_text, &mut state.done_button, codex).with_style(ok_style).with_clicked_style(warning_style),
+                Button::new(done_button_text, &mut state.done_button, codex)
+                    .with_style(ok_style)
+                    .with_clicked_style(warning_style),
             );
             buttons_vec.push(
                 Button::new("Delete", &mut state.delete_button, codex).with_style(error_style),
@@ -272,11 +280,7 @@ pub fn render_list(
 
             project_tags_text_vec
                 .push(Text::new(task.projects().join(", "), codex).with_style(default_style));
-            project_tags_block_vec.push(
-                Block::new()
-                    .with_style(default_style)
-                    .with_bg_fill(),
-            );
+            project_tags_block_vec.push(Block::new().with_style(default_style).with_bg_fill());
             tags_vec.push(BlockBox::new(
                 project_tags_block_vec.last_mut().unwrap(),
                 project_tags_text_vec.last_mut().unwrap(),
@@ -284,30 +288,33 @@ pub fn render_list(
 
             context_tags_text_vec
                 .push(Text::new(task.contexts().join(", "), codex).with_style(default_style));
-            context_tags_block_vec.push(
-                Block::new()
-                    .with_style(default_style)
-                    .with_bg_fill(),
-            );
+            context_tags_block_vec.push(Block::new().with_style(default_style).with_bg_fill());
             tags_vec.push(BlockBox::new(
                 context_tags_block_vec.last_mut().unwrap(),
                 context_tags_text_vec.last_mut().unwrap(),
             ));
 
-            special_tags_text_vec
-                .push(Text::new(task.specials().iter().map(|(k, v)| format!("{}: {}", k, v)).collect::<Vec<String>>().join(", "), codex).with_style(default_style));
-            special_tags_block_vec.push(
-                Block::new()
-                    .with_style(default_style)
-                    .with_bg_fill(),
+            special_tags_text_vec.push(
+                Text::new(
+                    task.specials()
+                        .iter()
+                        .map(|(k, v)| format!("{k}: {v}"))
+                        .collect::<Vec<String>>()
+                        .join(", "),
+                    codex,
+                )
+                .with_style(default_style),
             );
+            special_tags_block_vec.push(Block::new().with_style(default_style).with_bg_fill());
             tags_vec.push(BlockBox::new(
                 special_tags_block_vec.last_mut().unwrap(),
                 special_tags_text_vec.last_mut().unwrap(),
             ));
 
-            col3_sub_vec.push(Sequence::new(state.generic_sequence, tags_vec.iter_mut()).horizontal());
-            col3_vec.push(Sequence::new(state.generic_sequence, col3_sub_vec.iter_mut()).vertical());
+            col3_sub_vec
+                .push(Sequence::new(state.generic_sequence, tags_vec.iter_mut()).horizontal());
+            col3_vec
+                .push(Sequence::new(state.generic_sequence, col3_sub_vec.iter_mut()).vertical());
             row.push(Sequence::new(state.generic_sequence, col3_vec.iter_mut()));
 
             rows.push(row);
@@ -344,35 +351,55 @@ fn manage_clickable_regions(
     clickable_regions: &mut BTreeMap<String, Rect>,
     render_tasks: &Vec<Task>,
 ) {
-    let button_dates_text_layout = LayoutBuilder::new().add_constraint(Constraint::Percentage(50)).add_constraint(Constraint::Percentage(50)).direction(Direction::Vertical).build();
+    let button_dates_text_layout = LayoutBuilder::new()
+        .add_constraint(Constraint::Percentage(50))
+        .add_constraint(Constraint::Percentage(50))
+        .direction(Direction::Vertical)
+        .build();
     for (idx, rect) in rects.iter().enumerate() {
-        debug_assert!(rect.len() == 4);
+        debug_assert_eq!(rect.len(), 4);
         let buttons = button_dates_text_layout.split(rect[0]);
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_DONE_BUTTON_BASE, render_tasks[idx + offset].id().to_string()),
+            format!(
+                "{}{}",
+                LIST_ROW_DONE_BUTTON_BASE,
+                render_tasks[idx + offset].id()
+            ),
             buttons[0],
         );
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_DELETE_BUTTON_BASE, render_tasks[idx + offset].id().to_string()),
+            format!(
+                "{}{}",
+                LIST_ROW_DELETE_BUTTON_BASE,
+                render_tasks[idx + offset].id()
+            ),
             buttons[1],
         );
         let prio = rect[1];
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_PRIO_BASE, render_tasks[idx + offset].id().to_string()),
+            format!("{}{}", LIST_ROW_PRIO_BASE, render_tasks[idx + offset].id()),
             prio,
         );
         let dates = button_dates_text_layout.split(rect[2]);
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_INCEPTION_BASE, render_tasks[idx + offset].id().to_string()),
+            format!(
+                "{}{}",
+                LIST_ROW_INCEPTION_BASE,
+                render_tasks[idx + offset].id()
+            ),
             dates[0],
         );
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_COMPLETION_BASE, render_tasks[idx + offset].id().to_string()),
+            format!(
+                "{}{}",
+                LIST_ROW_COMPLETION_BASE,
+                render_tasks[idx + offset].id()
+            ),
             dates[1],
         );
-        let text = button_dates_text_layout.split(rect[3]).first().unwrap().clone();
+        let text = *button_dates_text_layout.split(rect[3]).first().unwrap();
         clickable_regions.insert(
-            format!("{}{}", LIST_ROW_TEXT_BASE, render_tasks[idx + offset].id().to_string()),
+            format!("{}{}", LIST_ROW_TEXT_BASE, render_tasks[idx + offset].id()),
             text,
         );
     }

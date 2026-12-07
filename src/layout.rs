@@ -1,7 +1,7 @@
 //! # Responsive Layout Architecture
 //!
 //! This module defines how the terminal screen is partitioned into functional zones
-//! using the **Talos** `LayoutBuilder`. 
+//! using the **Talos** `LayoutBuilder`.
 //!
 //! Talos layouts are hierarchical and constraint-based, similar to Flexbox or Flutter's
 //! layout system, allowing the UI to remain responsive across different terminal sizes.
@@ -47,8 +47,8 @@ pub fn make_layout() -> Layout {
 /// This atlas is passed to the rendering modules to ensure alignment.
 pub fn make_frame_layout(screen_rect: &Rect, layout: &Layout) -> LayoutAtlas {
     let basic_layout = layout.split(*screen_rect);
-    debug_assert!(basic_layout.len() == 4);
-    
+    debug_assert_eq!(basic_layout.len(), 4);
+
     let mut out = LayoutAtlas::new();
     // Sub-layouts are calculated recursively by splitting the parent rectangles.
     out.store.extend(make_header_layout(&basic_layout[0]));
@@ -67,18 +67,18 @@ fn make_menu_layout(menu_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(*menu_rect);
-    debug_assert!(layout.len() == 2);
-    
+    debug_assert_eq!(layout.len(), 2);
+
     // Manual adjustments (like padding) can be applied to the calculated Rects.
     layout[0].width -= 2;
-    
+
     let first_half = LayoutBuilder::new()
         .direction(Direction::Horizontal)
         .add_constraint(Constraint::Percentage(50))
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(layout[0]);
-    debug_assert!(first_half.len() == 2);
+    debug_assert_eq!(first_half.len(), 2);
     let left_half = LayoutBuilder::new()
         .direction(Direction::Horizontal)
         .add_constraint(Constraint::Max(9))
@@ -86,7 +86,7 @@ fn make_menu_layout(menu_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Min(1))
         .build()
         .split(first_half[0]);
-    debug_assert!(left_half.len() == 3);
+    debug_assert_eq!(left_half.len(), 3);
     let right_half = LayoutBuilder::new()
         .direction(Direction::Horizontal)
         .add_constraint(Constraint::Min(1))
@@ -94,7 +94,7 @@ fn make_menu_layout(menu_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Min(1))
         .build()
         .split(first_half[1]);
-    debug_assert!(right_half.len() == 3);
+    debug_assert_eq!(right_half.len(), 3);
     vec![
         (MENU_SHOW_DROPDOWN_TEXT.to_string(), left_half[0]),
         (MENU_SHOW_DROPDOWN.to_string(), left_half[1]),
@@ -116,7 +116,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Length(3))
         .build()
         .split(*creator_rect);
-    debug_assert!(layout.len() == 4);
+    debug_assert_eq!(layout.len(), 4);
 
     let row1 = LayoutBuilder::new()
         .direction(Direction::Horizontal)
@@ -124,7 +124,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(layout[1]);
-    debug_assert!(row1.len() == 2);
+    debug_assert_eq!(row1.len(), 2);
 
     let mut row1_sub = LayoutBuilder::new()
         .direction(Direction::Horizontal)
@@ -132,7 +132,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(75))
         .build()
         .split(row1[0]);
-    debug_assert!(row1_sub.len() == 2);
+    debug_assert_eq!(row1_sub.len(), 2);
     row1_sub[0].width -= 1;
     row1_sub[1].x -= 1;
     row1_sub[1].width += 1;
@@ -143,7 +143,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(65))
         .build()
         .split(row1_sub[0]);
-    debug_assert!(row_1_prio.len() == 2);
+    debug_assert_eq!(row_1_prio.len(), 2);
     row_1_prio[1].width += 1;
 
     let mut row_1_inception = LayoutBuilder::new()
@@ -152,7 +152,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(70))
         .build()
         .split(row1_sub[1]);
-    debug_assert!(row_1_inception.len() == 2);
+    debug_assert_eq!(row_1_inception.len(), 2);
     row_1_inception[1].x += 3;
     row_1_inception[1].width -= 3;
 
@@ -162,7 +162,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(layout[2]);
-    debug_assert!(row2.len() == 2);
+    debug_assert_eq!(row2.len(), 2);
     row2[0].width -= 2;
 
     let row3 = LayoutBuilder::new()
@@ -172,7 +172,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(25))
         .build()
         .split(layout[3]);
-    debug_assert!(row3.len() == 3);
+    debug_assert_eq!(row3.len(), 3);
 
     let mut row3_middle_buttons = LayoutBuilder::new()
         .direction(Direction::Horizontal)
@@ -180,7 +180,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(row3[1]);
-    debug_assert!(row3_middle_buttons.len() == 2);
+    debug_assert_eq!(row3_middle_buttons.len(), 2);
     row3_middle_buttons[0].x -= 1;
     row3_middle_buttons[1].x += 1;
 
@@ -191,7 +191,7 @@ fn make_creator_layout(creator_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(30))
         .build()
         .split(*creator_rect);
-    debug_assert!(help_page.len() == 2);
+    debug_assert_eq!(help_page.len(), 2);
 
     vec![
         (CREATOR_RECT.to_string(), *creator_rect),
@@ -220,7 +220,7 @@ fn make_header_layout(header_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(50))
         .build()
         .split(*header_rect);
-    debug_assert!(layout.len() == 2);
+    debug_assert_eq!(layout.len(), 2);
     let buttons = LayoutBuilder::new()
         .direction(Direction::Horizontal)
         .add_constraint(Constraint::Percentage(25))
@@ -229,7 +229,7 @@ fn make_header_layout(header_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(25))
         .build()
         .split(layout[0]);
-    debug_assert!(buttons.len() == 4);
+    debug_assert_eq!(buttons.len(), 4);
     let stats = LayoutBuilder::new()
         .direction(Direction::Horizontal)
         .add_constraint(Constraint::Percentage(10))
@@ -237,7 +237,7 @@ fn make_header_layout(header_rect: &Rect) -> Vec<(String, Rect)> {
         .add_constraint(Constraint::Percentage(70))
         .build()
         .split(layout[1]);
-    debug_assert!(stats.len() == 3);
+    debug_assert_eq!(stats.len(), 3);
     vec![
         (HEADER_FILE_MENU_BUTTON.to_string(), buttons[0]),
         (HEADER_SAVE_BUTTON.to_string(), buttons[1]),

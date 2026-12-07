@@ -25,10 +25,10 @@ pub fn handle_key_menu(
         env.ui_state.active_textbox_mut(&Focus::Menu(*focus))?,
         codex,
     ) {
-        if let MenuFocus::Priority = focus {
-            if keep_textbox_at_one_char(env, &Focus::Menu(*focus), codex) {
-                env.ui_state.menu.sort_prio_textbox.active = false;
-            }
+        if let MenuFocus::Priority = focus
+            && keep_textbox_at_one_char(env, &Focus::Menu(*focus), codex)
+        {
+            env.ui_state.menu.sort_prio_textbox.active = false;
         }
         update_render_list(env);
     }

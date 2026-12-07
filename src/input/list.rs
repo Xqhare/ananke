@@ -18,7 +18,12 @@ use crate::{
 };
 
 pub fn handle_list_mouse(env: &mut Environment, name: &str, codex: &Codex) -> Focus {
-    let id = name.split("_").last().unwrap().parse::<usize>().unwrap();
+    let id = name
+        .split('_')
+        .next_back()
+        .unwrap()
+        .parse::<usize>()
+        .unwrap();
     if name.starts_with(LIST_ROW_DONE_BUTTON_BASE) {
         let mut task = env.list.get(id).unwrap().clone();
         if task.is_done() {
@@ -63,7 +68,7 @@ pub fn handle_list_mouse(env: &mut Environment, name: &str, codex: &Codex) -> Fo
 
         Focus::None
     } else if name.starts_with(LIST_ROW_DELETE_BUTTON_BASE) {
-        let _ = env.list.remove(id);
+        let () = env.list.remove(id);
         update_render_list(env);
         Focus::None
     } else if name.starts_with(LIST_ROW_PRIO_BASE) {

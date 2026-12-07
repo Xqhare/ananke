@@ -35,7 +35,7 @@ fn main() -> AnankeResult<()> {
     // and the Talos rendering engine. This phase is handled by `startup.rs`.
     let (mut env, mut talos) = startup()?;
 
-    // Tracks regions of the terminal that are interactive (clickable). 
+    // Tracks regions of the terminal that are interactive (clickable).
     // This map is reconstructed every frame during the render phase.
     let mut clickable_regions: BTreeMap<String, Rect> = BTreeMap::new();
 
@@ -43,7 +43,7 @@ fn main() -> AnankeResult<()> {
     let mut last_frame = Instant::now();
     let mut last_frame_dur = 0;
 
-    // The Codex holds the font and glyph information. 
+    // The Codex holds the font and glyph information.
     // Cloning it here (it's an Arc/Reference internally) avoids borrow-checker issues during the loop.
     let codex = &talos.codex().clone();
 
@@ -78,9 +78,7 @@ fn main() -> AnankeResult<()> {
         // State mutations (like adding a task) happen strictly within this block.
         if let Some(foci) = process_input(
             codex,
-            talos
-                .poll_input()
-                .map_err(|err| Into::<AnankeError>::into(err))?,
+            talos.poll_input().map_err(Into::<AnankeError>::into)?,
             &mut env,
             &clickable_regions,
             &focus,
@@ -90,9 +88,7 @@ fn main() -> AnankeResult<()> {
 
         // --- 5. Presentation Phase ---
         // Flushes the internal canvas to the actual terminal output.
-        talos
-            .present()
-            .map_err(|err| Into::<AnankeError>::into(err))?;
+        talos.present().map_err(Into::<AnankeError>::into)?;
 
         // --- 6. Frame Rate Control ---
         // Caps the application to a target FPS (defined in utils) to prevent CPU saturation.

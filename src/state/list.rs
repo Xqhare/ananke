@@ -53,7 +53,7 @@ pub fn make_single_task_state(task: &Task, codex: &Codex, out: &mut BTreeMap<usi
         clicked: task_status,
     };
     let delete_button = ButtonState { clicked: false };
-    let task_priority = task.prio().map(|c| c.to_string()).unwrap_or_default();
+    let task_priority = task.prio().map_or_default(|c| c.to_string());
     let prio_textbox = TextBoxState {
         active: false,
         cursor: Some(task_priority.chars().count()),
@@ -94,9 +94,9 @@ pub fn make_single_task_state(task: &Task, codex: &Codex, out: &mut BTreeMap<usi
             delete_button,
             prio_textbox,
             text_textbox,
-            generic_sequence,
             inception_textbox,
             completion_textbox,
+            generic_sequence,
         },
     );
 }

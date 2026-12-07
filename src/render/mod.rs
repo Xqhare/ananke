@@ -1,9 +1,9 @@
 //! # UI Composition & Rendering
 //!
-//! This module orchestrates the rendering phase of the application. 
+//! This module orchestrates the rendering phase of the application.
 //!
-//! In **Talos**, rendering is "atomic": the entire UI is redrawn every frame based 
-//! on the current `UiState` and `LayoutAtlas`. 
+//! In **Talos**, rendering is "atomic": the entire UI is redrawn every frame based
+//! on the current `UiState` and `LayoutAtlas`.
 
 use std::collections::BTreeMap;
 
@@ -45,7 +45,7 @@ pub fn render_app(
 ) {
     // Reset click tracking. As we render widgets, they will register their Rects here.
     clickable_regions.clear();
-    
+
     let entire_canvas = canvas.size_rect();
     let default_style = env.styles.get_default();
 
@@ -56,7 +56,7 @@ pub fn render_app(
 
     // Component Rendering
     render_creator(canvas, codex, layout_atlas, clickable_regions, env);
-    
+
     // The header is rendered after the creator to ensure dropdown menus overlap the creator.
     render_header(
         canvas,
@@ -66,9 +66,9 @@ pub fn render_app(
         last_frame_dur,
         env,
     );
-    
+
     render_list(canvas, codex, layout_atlas, clickable_regions, env);
-    
+
     // The menu is rendered last for similar overlap reasons.
     render_menu(canvas, codex, layout_atlas, clickable_regions, env);
 }

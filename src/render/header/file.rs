@@ -108,7 +108,7 @@ pub fn render_header_file_menu_button(
         .with_style(editable_active)
         .with_fat_border();
     let block_box = BlockBox::new(&mut block, &mut new_file_textbox);
-    let mut new_menu = vec![block_box];
+    let mut new_menu = [block_box];
 
     let mut load_menu = Vec::with_capacity(path_amount);
     for (index, sub_button_state) in header_state
@@ -158,7 +158,7 @@ pub fn render_header_file_menu_button(
         forget_file_menu_button.style(default_style);
     }
 
-    let mut file_menu = vec![
+    let mut file_menu = [
         new_file_menu_button,
         load_file_menu_button,
         forget_file_menu_button,
@@ -192,19 +192,14 @@ fn update_clickable_regions(
     if file_button_clicked {
         clickable_regions.insert(
             HEADER_FILE_MENU_SUB_NEW_BUTTON.to_string(),
-            Rect::new(
-                rect.x,
-                rect.y.saturating_add(3 * 1),
-                rect.width,
-                rect.height,
-            ),
+            Rect::new(rect.x, rect.y.saturating_add(3), rect.width, rect.height),
         );
         if new_file_button_clicked {
             clickable_regions.insert(
                 HEADER_FILE_MENU_SUB_NEW_TEXTBOX.to_string(),
                 Rect::new(
                     rect.x.saturating_add(rect.width),
-                    rect.y.saturating_add(3 * 1),
+                    rect.y.saturating_add(3),
                     rect.width,
                     rect.height,
                 ),

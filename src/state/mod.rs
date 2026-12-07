@@ -30,8 +30,8 @@ pub mod menu;
 
 /// Represents the global 'Focus' of the application.
 ///
-/// Because terminal input is a single stream of events, focus is used to route 
-/// keyboard events to the correct stateful widget (e.g., which TextBox is receiving text).
+/// Because terminal input is a single stream of events, focus is used to route
+/// keyboard events to the correct stateful widget (e.g., which `TextBox` is receiving text).
 #[derive(Clone, Copy, Debug)]
 pub enum Focus {
     /// No interactive element is active.
@@ -102,7 +102,7 @@ impl UiState {
     }
 
     /// Updates which widget has active focus.
-    /// This method ensures that only one TextBox is 'active' at a time, which
+    /// This method ensures that only one `TextBox` is 'active' at a time, which
     /// typically triggers a different visual style (e.g., a blinking cursor).
     pub fn set_focus(&mut self, focus: Focus) {
         self.deactivate_all_textboxes();
@@ -160,7 +160,7 @@ impl UiState {
         }
     }
 
-    /// Retrieves a mutable reference to the currently focused TextBoxState, if any.
+    /// Retrieves a mutable reference to the currently focused `TextBoxState`, if any.
     pub fn active_textbox_mut(&mut self, focus: &Focus) -> Option<&mut TextBoxState> {
         match focus {
             Focus::None => None,
@@ -174,16 +174,16 @@ impl UiState {
             Focus::Menu(MenuFocus::Priority) => Some(&mut self.menu.sort_prio_textbox),
             Focus::List(list) => match list {
                 ListFocus::Priority(id) => {
-                    Some(&mut self.dynamic_states.get_mut(&id).unwrap().prio_textbox)
+                    Some(&mut self.dynamic_states.get_mut(id).unwrap().prio_textbox)
                 }
                 ListFocus::Inception(id) => {
-                    Some(&mut self.dynamic_states.get_mut(&id).unwrap().inception_textbox)
+                    Some(&mut self.dynamic_states.get_mut(id).unwrap().inception_textbox)
                 }
                 ListFocus::Completion(id) => {
-                    Some(&mut self.dynamic_states.get_mut(&id).unwrap().completion_textbox)
+                    Some(&mut self.dynamic_states.get_mut(id).unwrap().completion_textbox)
                 }
                 ListFocus::Task(id) => {
-                    Some(&mut self.dynamic_states.get_mut(&id).unwrap().text_textbox)
+                    Some(&mut self.dynamic_states.get_mut(id).unwrap().text_textbox)
                 }
             },
         }

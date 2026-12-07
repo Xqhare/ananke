@@ -41,21 +41,18 @@ pub fn handle_generic_textbox_input(
     codex: &Codex,
 ) -> bool {
     let mut content = state.text.get_content().to_string();
-    let changed;
 
-    match key_event.code {
+    let changed = match key_event.code {
         KeyCode::Backspace => {
             content.pop();
-            changed = true;
+            true
         }
         KeyCode::Char(c) => {
             content.push(c);
-            changed = true;
+            true
         }
-        _ => {
-            changed = false;
-        }
-    }
+        _ => false,
+    };
 
     if changed {
         state.text.set_content(&content, codex);
@@ -79,7 +76,7 @@ pub fn process_input(
     focus: &Focus,
 ) -> Option<Focus> {
     if let Some(events) = events {
-        for event in events.iter() {
+        for event in events {
             match event {
                 Event::KeyEvent(key_event) => {
                     // Global 'Esc' handler: provides a consistent way to "back out" of any mode.
@@ -97,26 +94,26 @@ pub fn process_input(
                             // Example of direct state mutation for a focused TextBox.
                             let state = env.ui_state.active_textbox_mut(focus)?;
                             handle_generic_textbox_input(key_event, state, codex);
-                            if let Some(_) = handle_header_newfile_input(key_event, env, codex) {
+                            if let Some(()) = handle_header_newfile_input(key_event, env, codex) {
                                 // Side-effects: when a file is loaded, we must update other button states.
                                 add_load_n_forget_button_states(env);
                                 let state = &mut env.ui_state.header.file_menu_sub_new_button;
                                 state.clicked = false;
-                            };
+                            }
                             return None;
                         }
                         Focus::Creator(any) => {
-                            if handle_key_creator(key_event, env, &any, codex).is_some() {
+                            if handle_key_creator(key_event, env, any, codex).is_some() {
                                 return Some(Focus::None);
                             }
                         }
                         Focus::Menu(any) => {
-                            if handle_key_menu(key_event, env, &any, codex).is_some() {
+                            if handle_key_menu(key_event, env, any, codex).is_some() {
                                 return Some(Focus::None);
                             }
                         }
                         Focus::List(any) => {
-                            if handle_key_list(key_event, env, &any, codex).is_some() {
+                            if handle_key_list(key_event, env, any, codex).is_some() {
                                 return Some(Focus::None);
                             }
                         }
@@ -145,14 +142,13 @@ pub fn process_input(
 
 /// Handles the key events for the normal mode
 fn handle_key_normal(key_event: &KeyEvent, env: &mut Environment) {
-    match key_event.code {
-        KeyCode::Char(c) => match c {
+    if let KeyCode::Char(c) = key_event.code {
+        match c {
             'q' | 'Q' => {
                 env.run = false;
             }
             _ => {}
-        },
-        _ => {}
+        }
     }
 }
 
@@ -170,21 +166,18 @@ fn handle_mouse(
     {
         return handle_scrolling(mouse_event, env, current_focus);
     }
-    for (name, rect) in clickable_regions.iter() {
-        if rect.contains(mouse_event.column, mouse_event.row) {
-            match mouse_event.kind {
-                MouseEventKind::Up(MouseButton::Left) => {
-                    if name.contains("header") {
-                        return handle_header_mouse(env, name, codex);
-                    } else if name.contains("creator") {
-                        return handle_creator_mouse(env, name, codex);
-                    } else if name.contains("menu") {
-                        return handle_menu_mouse(env, name, codex);
-                    } else if name.contains("list") {
-                        return handle_list_mouse(env, name, codex);
-                    }
-                }
-                _ => {}
+    for (name, rect) in clickable_regions {
+        if rect.contains(mouse_event.column, mouse_event.row)
+            && let MouseEventKind::Up(MouseButton::Left) = mouse_event.kind
+        {
+            if name.contains("header") {
+                return handle_header_mouse(env, name, codex);
+            } else if name.contains("creator") {
+                return handle_creator_mouse(env, name, codex);
+            } else if name.contains("menu") {
+                return handle_menu_mouse(env, name, codex);
+            } else if name.contains("list") {
+                return handle_list_mouse(env, name, codex);
             }
         }
     }
@@ -212,5 +205,5 @@ fn handle_scrolling(
         }
     }
     // Don't change the focus; Don't throw a user out of a text entry just because they scrolled - horrible UX otherwise imho
-    return *current_focus;
+    *current_focus
 }

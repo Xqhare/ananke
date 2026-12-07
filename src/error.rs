@@ -28,13 +28,13 @@ impl From<NemesisError> for AnankeError {
 impl fmt::Display for AnankeError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            AnankeError::Nemesis(err) => write!(f, "{}", err),
-            AnankeError::Talos(err) => write!(f, "{}", err),
-            AnankeError::Io(err) => write!(f, "{}", err),
-            AnankeError::Anansi(err) => write!(f, "{}", err),
-            AnankeError::Areia(err) => write!(f, "{}", err),
-            AnankeError::Brigid(err) => write!(f, "{}", err),
-            AnankeError::Startup(msg) => write!(f, "{}", msg),
+            AnankeError::Nemesis(err) => write!(f, "{err}"),
+            AnankeError::Talos(err) => write!(f, "{err}"),
+            AnankeError::Io(err) => write!(f, "{err}"),
+            AnankeError::Anansi(err) => write!(f, "{err}"),
+            AnankeError::Areia(err) => write!(f, "{err}"),
+            AnankeError::Brigid(err) => write!(f, "{err}"),
+            AnankeError::Startup(msg) => write!(f, "{msg}"),
         }
     }
 }

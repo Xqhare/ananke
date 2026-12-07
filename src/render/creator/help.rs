@@ -82,7 +82,7 @@ fn render_about(canvas: &mut Canvas, codex: &Codex, layout_atlas: &LayoutAtlas, 
     area.x += 1;
     area.y += 1;
     area.height -= 2;
-    let mut text = Text::new(format!("Version: {}\nAuthor: {}\nLicense: {}\n\nSource code is available at: {}\n\nAnanke uses the 'todo.txt' format as specified in:\n{}\n\nAll code is written by me, part of rusts standard library or libc.", VERSION, AUTHOR, LICENSE, SOURCE, TODO), codex)
+    let mut text = Text::new(format!("Version: {VERSION}\nAuthor: {AUTHOR}\nLicense: {LICENSE}\n\nSource code is available at: {SOURCE}\n\nAnanke uses the 'todo.txt' format as specified in:\n{TODO}\n\nAll code is written by me, part of rusts standard library or libc."), codex)
         .with_style(style);
     text.render(canvas, area, codex);
 }

@@ -1,6 +1,6 @@
 //! # Startup & Environment Orchestration
 //!
-//! This module handles the initialization of the application environment, demonstrating how 
+//! This module handles the initialization of the application environment, demonstrating how
 //! the **Pantheon** stack manages persistent data and configuration.
 //!
 //! - **Areia**: Handles platform-specific base directory discovery.
@@ -40,7 +40,7 @@ pub struct Environment {
     pub path_amount: usize,
     /// The root layout definition.
     pub gen_layout: Layout,
-    /// The active UI state (TextBoxes, Table state, etc.).
+    /// The active UI state (`TextBoxes`, Table state, etc.).
     pub ui_state: UiState,
     /// Control flag for the main loop.
     pub run: bool,
@@ -75,14 +75,14 @@ impl DiskEnvironment {
 /// 4. Builds the initial UI state.
 pub fn startup() -> AnankeResult<(Environment, Talos)> {
     let disk_env = DiskEnvironment::new()?;
-    
+
     // Load the configuration from disk.
     // Brigid ensures that `config.xff` exists; if missing, it uses the default provided in `setup_env`.
     let (list, path_amount) =
         if let Some(conf) = disk_env.brigid.get_file("config.xff")?.into_object() {
             if let Some(paths) = conf.get("paths") {
                 if let Some(ary) = paths.as_array() {
-                    if ary.len() == 0 {
+                    if ary.is_empty() {
                         Err(AnankeError::Startup("Paths array is empty".to_string()))?
                     } else {
                         // Extract the most recent path from the XFF array.
@@ -90,7 +90,7 @@ pub fn startup() -> AnankeResult<(Environment, Talos)> {
                         if let Some(path) = path.as_string() {
                             if PathBuf::from(path).exists() {
                                 (
-                                    List::load(path).map_err(|e| Into::<AnankeError>::into(e))?,
+                                    List::load(path).map_err(Into::<AnankeError>::into)?,
                                     ary.len(),
                                 )
                             } else {
@@ -116,7 +116,7 @@ pub fn startup() -> AnankeResult<(Environment, Talos)> {
     let styles = style_atlas();
     let talos = Talos::builder()
         .build()
-        .map_err(|e| Into::<AnankeError>::into(e))?;
+        .map_err(Into::<AnankeError>::into)?;
     let gen_layout = make_layout();
     let ui_state = make_state(path_amount, &list, talos.codex(), &disk_env.home_path);
     let new_task = Task::new("", list.max_id());
@@ -139,7 +139,7 @@ pub fn startup() -> AnankeResult<(Environment, Talos)> {
 
 /// Defines the global color scheme and UI styles.
 ///
-/// This demonstrates Talos's support for **TrueColour** (24-bit) rendering,
+/// This demonstrates Talos's support for **`TrueColour`** (24-bit) rendering,
 /// bypassing the limitations of traditional 8-bit terminal colors.
 fn style_atlas() -> StyleAtlas {
     let default_bg = Colour::Extended(Extended::TrueColour(TrueColour::RGB(
@@ -148,14 +148,16 @@ fn style_atlas() -> StyleAtlas {
     let default_fg = Colour::Extended(Extended::TrueColour(TrueColour::RGB(
         255, 220, 195, // Soft cream
     )));
-    
+
     let default = Style::builder().set_bg(default_bg).set_fg(default_fg);
     let mut atlas = StyleAtlas::new(Some(default.build()));
 
     // Define semantic styles (Ok, Warning, Error)
     atlas.update_ok(
         default
-            .set_fg(Colour::Extended(Extended::TrueColour(TrueColour::RGB(0, 255, 0))))
+            .set_fg(Colour::Extended(Extended::TrueColour(TrueColour::RGB(
+                0, 255, 0,
+            ))))
             .build(),
     );
     atlas.update_warning(
@@ -232,7 +234,7 @@ fn default_config(root: &PathBuf) -> XffValue {
 /// It uses Areia to find platform-specific directories (e.g., `~/.config/` on Linux)
 /// and then initializes Brigid to manage the 'Ananke' subdirectory.
 fn setup_env() -> AnankeResult<(Brigid, PathBuf)> {
-    let dirs = BaseDirs::new().map_err(|e| Into::<AnankeError>::into(e))?;
+    let dirs = BaseDirs::new().map_err(Into::<AnankeError>::into)?;
     let root = dirs.config_local_dir().join("Ananke");
     let home = dirs.home_dir();
 
@@ -245,7 +247,7 @@ fn setup_env() -> AnankeResult<(Brigid, PathBuf)> {
             // Brigid can also manage license files and other static assets.
             .add_license(include_str!("../LICENSE"), root.join("LICENSE.txt"))
             .establish()
-            .map_err(|e| Into::<AnankeError>::into(e))?,
-        home.to_path_buf(),
+            .map_err(Into::<AnankeError>::into)?,
+        home.clone(),
     ))
 }

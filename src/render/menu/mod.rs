@@ -57,7 +57,7 @@ pub fn render_show_dropdown(
 
     let dropdown_state = &mut env.ui_state.menu.show_dropdown;
     let selected = dropdown_state.list_state.selected;
-    let mut items = vec![
+    let mut items = [
         Text::new("All", codex).align_center().with_style(style),
         Text::new("Done", codex).align_center().with_style(style),
         Text::new("Open", codex).align_center().with_style(style),
@@ -74,7 +74,7 @@ pub fn render_show_dropdown(
             2 => dropdown = dropdown.with_label("Open"),
             _ => unreachable!(),
         }
-    };
+    }
     dropdown.render(canvas, rect_dropdown, codex);
 
     clickable_regions.insert(MENU_SHOW_DROPDOWN.to_string(), rect_dropdown);
@@ -84,7 +84,7 @@ pub fn render_show_dropdown(
             MENU_SHOW_DROPDOWN_ALL.to_string(),
             Rect::new(
                 rect_dropdown.x,
-                rect_dropdown.y.saturating_add(rect_dropdown.height * 1),
+                rect_dropdown.y.saturating_add(rect_dropdown.height),
                 rect_dropdown.width,
                 rect_dropdown.height,
             ),
@@ -131,7 +131,7 @@ pub fn render_sort_dropdown(
 
     let dropdown_state = &mut env.ui_state.menu.sort_dropdown;
     let selected = dropdown_state.list_state.selected;
-    let mut items = vec![
+    let mut items = [
         Text::new("None", codex).align_center().with_style(style),
         Text::new("Prio", codex).align_center().with_style(style),
         Text::new("Inception", codex)
@@ -154,7 +154,7 @@ pub fn render_sort_dropdown(
             3 => dropdown = dropdown.with_label("Completion"),
             _ => unreachable!(),
         }
-    };
+    }
     dropdown.render(canvas, rect_dropdown, codex);
 
     clickable_regions.insert(MENU_SORT_DROPDOWN.to_string(), rect_dropdown);
@@ -164,7 +164,7 @@ pub fn render_sort_dropdown(
             MENU_SORT_DROPDOWN_NONE.to_string(),
             Rect::new(
                 rect_dropdown.x,
-                rect_dropdown.y.saturating_add(rect_dropdown.height * 1),
+                rect_dropdown.y.saturating_add(rect_dropdown.height),
                 rect_dropdown.width,
                 rect_dropdown.height,
             ),

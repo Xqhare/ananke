@@ -99,7 +99,7 @@ fn render_header_fps(
     };
     let rect = layout_atlas.get_known_rect(HEADER_FPS);
     let default_style = env.styles.get_default();
-    let mut text = Text::new(format!("FPS: {}", fps), codex)
+    let mut text = Text::new(format!("FPS: {fps}"), codex)
         .align_center()
         .align_vertically()
         .with_style(default_style);
