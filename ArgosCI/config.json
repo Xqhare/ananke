@@ -1,0 +1,9 @@
+{
+  "build":  {},
+  "clippy": {},
+  "format": {},
+  "update": {},
+  "license": {},
+  "requires": ["anansi", "nabu", "horae", "talos", "areia", "brigid", "nemesis"]
+}
+
